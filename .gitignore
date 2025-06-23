@@ -1,0 +1,24 @@
+# Python cache dosyaları
+__pycache__/
+*.__pycache__
+
+#conda ortamı dosyaları
+
+.env/
+.envrc
+.venv/
+
+#jupyter notebook chechkpoint dosyaları
+.ipynb_checkpoints/
+
+#MongoDB veya veri tabanı dosyaları 
+
+*.MongoDB
+*.sqlite
+
+#Vs code ayarları
+.vscode/
+
+#sistem dosyaları
+
+.DS_Store

@@ -1,4 +1,5 @@
 import pdfplumber
+from docx import Document
 
 # Function that allows cv to text
 def read_pdf (file_path):
@@ -10,6 +11,11 @@ def read_pdf (file_path):
                 full_text += text + "\n"
     return full_text
 
+def read_docx(file_path):
+    document = Document(file_path)
+    full_text = ""
+    for para in document.paragraphs: #dosyadaki her paragrafın metinlerini full_text'e ekler
+        full_text += para.text + "\n" #paragraflar word dosyasındaki her bir entera basmayla oluşan yeni başlangıçtan itibaren alınır
+    return full_text        
 
-text = read_pdf("/Users/baris/Downloads/barisserinel_cv.pdf")
-print(text)
+    

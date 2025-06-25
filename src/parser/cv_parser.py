@@ -2,6 +2,7 @@ import pdfplumber
 from docx import Document
 import re # regex
 import stanza #nlp library
+import unicodedata
 
 # Function that allows cv to text
 def read_pdf (file_path):
@@ -59,6 +60,7 @@ def extract_fields(text): # this text come from red_pdf() or read_docx()
     else:
         result["name"] = None       
 
+    return result
 
 
 #education, experience and skills extract
@@ -98,3 +100,48 @@ def extract_sections(text):
 
     return sections                
 
+
+# clean text
+
+def clean_text(text):
+    text = unicodedata.normalize("NFKD",text)
+    text = text.replace('\uFFFD', '')
+
+    return text
+
+
+#end of parsing
+
+def parse_cv(file_path):
+
+    if file_path.endswith(".pdf"):
+        text = read_pdf(file_path)
+    elif file_path.endswith(".docx"):
+        text = read_docx(file_path)
+    else:
+        raise ValueError("Desteklenmeyen dosya türü.")
+
+    text = clean_text(text)
+
+    #name, email, phone
+    basic_info = extract_fields(text)
+
+    #education, experience, skills
+    sections = extract_sections(text)
+
+    parsed = {
+        "name": basic_info.get("name"),
+        "email": basic_info.get("email"),
+        "phone": basic_info.get("phone"),
+        "education": sections.get("education"),
+        "experience": sections.get("experience"),
+        "skills": sections.get("skills"),
+    }           
+
+    return parsed
+
+
+print(parse_cv("/Users/baris/Downloads/CV_Ornegi_Baris_Serinel.docx"))
+
+
+    

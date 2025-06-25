@@ -141,7 +141,5 @@ def parse_cv(file_path):
     return parsed
 
 
-print(parse_cv("/Users/baris/Downloads/CV_Ornegi_Baris_Serinel.docx"))
-
 
     

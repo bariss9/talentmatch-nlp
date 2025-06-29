@@ -3,6 +3,7 @@ from docx import Document
 import re # regex
 import stanza #nlp library
 import unicodedata
+from utils.text_cleaning import clean_text
 
 # Function that allows cv to text
 def read_pdf (file_path):
@@ -70,44 +71,47 @@ EXPERIENCE_KEYWORDS = ["iş deneyimi", "çalışma geçmişi", "deneyim", "tecr�
 SKILL_KEYWORDS = ["beceriler", "yetenekler", "yazılım bilgisi", "skills"]
     
 def extract_sections(text):
-    lines = text.lower().splitlines() 
-
+    lines = text.lower().splitlines()
+    
     sections = {
         "education": "",
         "experience": "",
         "skills": ""
     }
-
-    current_sections = None 
-
+    
+    current_section = None
+    
     for line in lines:
         line = line.strip()
-        #yani aslında burda continue önce bizim keywordlerimizi yani başlıklarımızı buluyor
-        #sonrasında başlığı almak yerine 2. döngüye geçiyor ve hali hazırda bulunduğumuz başlık için gerekli olacak satırı alır 
-        #yani başlıktan sonra gelen satır -> eğitim başlık olsun bunu çıktıya eklemez fakar educationda oluruz
-        #eğitimden sonraki satırda çukurova üniversitesi bilgisayar mühendisliği olan yeri current sectiona alıp döngüyü devam ettiriyor.
+        
+        
         if any(keyword in line for keyword in EDUCATION_KEYWORDS):
-            current_sections = "education"
-            continue # eğer bu if çalışırsa diğer kontrolleri atlar ve diğer satıra geçer (continue)
+            current_section = "education"
+            # this is the control mechanism that if content and head is in the same line
+            content = line.split(":", 1)[-1].strip()  
+            if content:  
+                sections[current_section] += content + "\n"
+            continue
+            
         elif any(keyword in line for keyword in EXPERIENCE_KEYWORDS):
-            current_sections = "experience"
+            current_section = "experience"
+            content = line.split(":", 1)[-1].strip()
+            if content:
+                sections[current_section] += content + "\n"
             continue
+            
         elif any(keyword in line for keyword in SKILL_KEYWORDS):
-            current_sections = "skills"
+            current_section = "skills"
+            content = line.split(":", 1)[-1].strip()
+            if content:
+                sections[current_section] += content + "\n"
             continue
-        if current_sections is not None:
-            sections[current_sections] += line + "\n"
-
-    return sections                
-
-
-# clean text
-
-def clean_text(text):
-    text = unicodedata.normalize("NFKD",text)
-    text = text.replace('\uFFFD', '')
-
-    return text
+            
+        
+        if current_section is not None:
+            sections[current_section] += line + "\n"
+    
+    return sections
 
 
 #end of parsing

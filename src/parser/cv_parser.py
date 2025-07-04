@@ -144,6 +144,6 @@ def parse_cv(file_path):
 
     return parsed
 
-
+    
 
     

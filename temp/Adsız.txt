@@ -1,0 +1,12 @@
+Ad Soyad: Barış Serinel
+Email: baris@example.com
+Telefon: +90 555 555 5555
+
+Eğitim:
+- Bilgisayar Mühendisliği, Boğaziçi Üniversitesi
+
+İş Deneyimi:
+- Veri Bilimci, ABC Şirketi, 2022-2024
+
+Beceriler:
+- Python, Machine Learning, NLP, Docker
